@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Plane, Users, Wallet, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
+import { Check, Plane, Users, Wallet, CheckCircle2, ArrowRight, ArrowLeft, Sparkles, ShieldCheck, Download } from "lucide-react";
 import { tourPackages, type TourPackage } from "@/data/packages";
+import { ScrollReveal } from "@/components/motion/MotionLibrary";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -36,127 +35,169 @@ export default function BookingPage() {
   const prevStep = () => setStep((s) => (s > 1 ? (s - 1) as Step : s));
 
   const steps = [
-    { id: 1, name: { en: "Package", ar: "الباقة" }, icon: <Plane className="h-4 w-4" /> },
-    { id: 2, name: { en: "Travelers", ar: "المسافرون" }, icon: <Users className="h-4 w-4" /> },
-    { id: 3, name: { en: "Payment", ar: "الدفع" }, icon: <Wallet className="h-4 w-4" /> },
+    { id: 1, name: { en: "Plan", ar: "الباقة" }, icon: <Plane className="h-4 w-4" /> },
+    { id: 2, name: { en: "Group", ar: "المسافرون" }, icon: <Users className="h-4 w-4" /> },
+    { id: 3, name: { en: "Secure", ar: "الدفع" }, icon: <Wallet className="h-4 w-4" /> },
     { id: 4, name: { en: "Confirm", ar: "التأكيد" }, icon: <CheckCircle2 className="h-4 w-4" /> },
   ];
 
   return (
-    <>
-      <Header />
-      <main className="flex-grow bg-accent/5 py-12 md:py-20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          {/* Stepper */}
-          <div className="flex items-center justify-between mb-12 relative overflow-hidden">
-             <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-border -translate-y-1/2 z-0" />
-             {steps.map((s) => (
-                <div key={s.id} className="relative z-10 flex flex-col items-center gap-2">
-                  <div className={cn(
-                    "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300",
-                    step >= s.id ? "bg-primary text-white scale-110 shadow-lg" : "bg-white text-muted-foreground border border-border"
-                  )}>
-                    {step > s.id ? <Check className="h-5 w-5" /> : s.icon}
-                  </div>
-                  <span className={cn(
-                    "text-xs font-bold uppercase tracking-wider hidden sm:block",
-                    step >= s.id ? "text-primary" : "text-muted-foreground"
-                  )}>
-                    {s.name[language]}
-                  </span>
-                </div>
-             ))}
-          </div>
+    <main className="flex-grow bg-surface-base py-20">
+      <div className="container mx-auto px-4 max-w-6xl">
+        {/* Cinematic Header */}
+        <section className="mb-20 text-center space-y-4">
+           <ScrollReveal>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-primary/20 backdrop-blur-md text-brand-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {language === 'en' ? 'Secured Booking' : 'حجز آمن'}
+              </div>
+           </ScrollReveal>
+           <ScrollReveal delay={0.1}>
+              <h1 className="text-4xl md:text-6xl font-display font-bold tracking-tight">
+                {language === 'en' ? 'Complete Your' : 'أكمل'} <span className="text-brand-primary">{language === 'en' ? 'Reservation' : 'حجزك'}</span>
+              </h1>
+           </ScrollReveal>
+        </section>
 
-          <div className="flex flex-col lg:flex-row gap-12">
-            {/* Form Area */}
-            <div className="lg:w-2/3">
-              <div className="glass-card p-8 md:p-12 rounded-[2.5rem] shadow-premium min-h-[500px] flex flex-col">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="flex-grow"
-                  >
-                    {step === 1 && <PackageSelection formData={formData} setFormData={setFormData} />}
-                    {step === 2 && <TravelerDetails formData={formData} setFormData={setFormData} />}
-                    {step === 3 && <PaymentMethod formData={formData} setFormData={setFormData} />}
-                    {step === 4 && <BookingConfirmation selectedPackage={selectedPackage} />}
-                  </motion.div>
-                </AnimatePresence>
+        {/* Stepper Infrastructure */}
+        <div className="flex items-center justify-between mb-20 relative max-w-3xl mx-auto">
+           <div className="absolute top-5 left-0 right-0 h-[2px] bg-white/5 z-0" />
+           {steps.map((s) => (
+              <div key={s.id} className="relative z-10 flex flex-col items-center gap-4">
+                <motion.div 
+                  initial={false}
+                  animate={{
+                    backgroundColor: step >= s.id ? "var(--color-brand-primary)" : "rgba(255,255,255,0.05)",
+                    scale: step === s.id ? 1.2 : 1,
+                    boxShadow: step === s.id ? "0 0 20px var(--color-brand-primary-shallow)" : "none"
+                  }}
+                  className={cn(
+                  "w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 border border-white/10",
+                  step >= s.id ? "text-brand-secondary" : "text-text-muted"
+                )}>
+                  {step > s.id ? <Check className="h-5 w-5" /> : s.icon}
+                </motion.div>
+                <span className={cn(
+                  "text-[10px] font-bold uppercase tracking-[0.2em] hidden sm:block transition-colors duration-500",
+                  step >= s.id ? "text-brand-primary" : "text-text-muted"
+                )}>
+                  {s.name[language]}
+                </span>
+              </div>
+           ))}
+        </div>
 
-                <div className="flex items-center justify-between pt-12 border-t mt-12">
-                  <Button 
-                    variant="ghost" 
-                    onClick={prevStep} 
-                    disabled={step === 1 || step === 4}
-                    className="gap-2"
-                  >
-                    <ArrowLeft className={cn("h-4 w-4", isRTL && "rotate-180")} />
-                    Back
+        <div className="flex flex-col xl:flex-row gap-12 items-start">
+          <div className="xl:flex-grow w-full">
+            <div className="glass-card p-8 md:p-16 rounded-[3rem] shadow-premium border-white/5 relative overflow-hidden min-h-[600px] flex flex-col bg-white/[0.01]">
+              <div className="absolute top-0 right-0 p-8 opacity-10">
+                 <Sparkles className="h-20 w-20 text-brand-primary" />
+              </div>
+              
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, x: 20, filter: 'blur(10px)' }}
+                  animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, x: -20, filter: 'blur(10px)' }}
+                  transition={{ duration: 0.5, ease: "circOut" }}
+                  className="flex-grow relative z-10"
+                >
+                  {step === 1 && <PackageSelection formData={formData} setFormData={setFormData} />}
+                  {step === 2 && <TravelerDetails formData={formData} setFormData={setFormData} />}
+                  {step === 3 && <PaymentMethod formData={formData} setFormData={setFormData} />}
+                  {step === 4 && <BookingConfirmation selectedPackage={selectedPackage} />}
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="flex items-center justify-between pt-12 border-t border-white/5 mt-12 relative z-10">
+                <Button 
+                  variant="ghost" 
+                  onClick={prevStep} 
+                  disabled={step === 1 || step === 4}
+                  className="gap-3 font-bold tracking-widest uppercase text-xs hover:bg-white/5 rounded-2xl h-14 px-8"
+                >
+                  <ArrowLeft className={cn("h-4 w-4", isRTL && "rotate-180")} />
+                  {language === 'en' ? 'Back' : 'الرجوع'}
+                </Button>
+                
+                {step < 4 ? (
+                  <Button variant="premium" onClick={nextStep} className="h-14 px-12 rounded-2xl gap-3 group font-bold shadow-premium">
+                    {language === 'en' ? 'Proceed' : 'المتابعة'}
+                    <ArrowRight className={cn("h-4 w-4 transition-transform group-hover:translate-x-1", isRTL && "rotate-180 group-hover:-translate-x-1")} />
                   </Button>
-                  
-                  {step < 4 ? (
-                    <Button variant="premium" onClick={nextStep} className="px-12 gap-2 group">
-                      Continue
-                      <ArrowRight className={cn("h-4 w-4 transition-transform group-hover:translate-x-1", isRTL && "rotate-180 group-hover:-translate-x-1")} />
-                    </Button>
-                  ) : (
-                    <Button variant="premium" className="px-12" onClick={() => window.location.href = '/'}>
-                      Return Home
-                    </Button>
-                  )}
-                </div>
+                ) : (
+                  <Button variant="premium" className="h-14 px-12 rounded-2xl font-bold" onClick={() => window.location.href = '/'}>
+                    {language === 'en' ? 'Return Home' : 'العودة للرئيسية'}
+                  </Button>
+                )}
               </div>
             </div>
+          </div>
 
-            {/* Sidebar Summary */}
-            {step < 4 && (
-              <div className="lg:w-1/3">
-                <div className="glass-card p-8 rounded-3xl space-y-6 sticky top-28 border-primary/20">
-                  <h3 className="text-xl font-bold">Booking Summary</h3>
-                  <div className="relative h-32 rounded-2xl overflow-hidden">
+          {step < 4 && (
+            <div className="xl:w-[400px] w-full shrink-0">
+              <ScrollReveal delay={0.2}>
+                <div className="glass-card p-10 rounded-[2.5rem] space-y-8 sticky top-28 border-brand-primary/20 shadow-premium bg-white/[0.02]">
+                  <h3 className="text-2xl font-display font-bold border-b border-white/5 pb-4">
+                    {language === 'en' ? 'Journey Summary' : 'ملخص الرحلة'}
+                  </h3>
+                  
+                  <div className="relative h-48 rounded-[2rem] overflow-hidden shadow-spatial group">
                     <Image
                       src={selectedPackage.images[0]}
                       alt={selectedPackage.name[language]}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-secondary/60 to-transparent" />
                   </div>
-                  <div className="space-y-4">
+
+                  <div className="space-y-6">
                     <div>
-                      <h4 className="font-bold text-sm text-primary uppercase tracking-widest">{selectedPackage.type}</h4>
-                      <p className="font-bold">{selectedPackage.name[language]}</p>
-                    </div>
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                      <div className="flex justify-between">
-                        <span>Travelers:</span>
-                        <span className="font-bold text-foreground">{formData.travelersCount}</span>
+                      <div className="flex items-center gap-2 mb-1">
+                         <div className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
+                         <h4 className="font-bold text-[10px] text-brand-primary uppercase tracking-[0.3em]">{selectedPackage.type}</h4>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Price per person:</span>
-                        <span className="font-bold text-foreground">{selectedPackage.price.toLocaleString()} {t.common.currency}</span>
+                      <p className="font-display font-bold text-xl">{selectedPackage.name[language]}</p>
+                    </div>
+
+                    <div className="space-y-4 pt-4 border-t border-white/5">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium text-text-muted">{language === 'en' ? 'Travelers' : 'المسافرون'}:</span>
+                        <span className="font-bold text-white bg-white/5 px-3 py-1 rounded-full text-xs">{formData.travelersCount}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium text-text-muted">{language === 'en' ? 'Rate' : 'السعر'}:</span>
+                        <span className="font-bold text-white">{selectedPackage.price.toLocaleString()} {t.common.currency}</span>
                       </div>
                     </div>
-                    <div className="pt-4 border-t flex justify-between items-center text-lg font-bold">
-                      <span>Total:</span>
-                      <span className="text-primary">{(selectedPackage.price * formData.travelersCount).toLocaleString()} {t.common.currency}</span>
+
+                    <div className="pt-6 border-t border-brand-primary/20 flex justify-between items-center">
+                      <span className="text-lg font-display font-bold text-text-muted uppercase tracking-widest">{language === 'en' ? 'Total' : 'الإجمالي'}</span>
+                      <span className="text-3xl font-display font-bold text-brand-primary tracking-tighter">
+                        {(selectedPackage.price * formData.travelersCount).toLocaleString()} {t.common.currency}
+                      </span>
                     </div>
+                  </div>
+
+                  <div className="bg-brand-primary/5 p-6 rounded-3xl border border-brand-primary/10 flex items-center gap-4">
+                     <ShieldCheck className="h-8 w-8 text-brand-primary shrink-0" />
+                     <p className="text-[10px] font-medium leading-relaxed uppercase tracking-[0.05em]">
+                        {language === 'en' 
+                          ? "Your booking is protected by our supreme travel guarantee." 
+                          : "حجزك محمي بضماننا الفائق للسفر."}
+                     </p>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
+              </ScrollReveal>
+            </div>
+          )}
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </main>
   );
 }
-
-// --- Sub Components ---
 
 interface StepProps {
   formData: FormData;
@@ -166,33 +207,42 @@ interface StepProps {
 function PackageSelection({ formData, setFormData }: StepProps) {
   const { language } = useLanguage();
   return (
-    <div className="space-y-8">
-      <h2 className="text-3xl font-bold">Verify Your Package</h2>
-      <p className="text-muted-foreground">Please confirm the selected trip package before proceeding to traveler details.</p>
+    <div className="space-y-10">
+      <div className="space-y-3">
+         <h2 className="text-3xl md:text-4xl font-display font-bold">{language === 'en' ? 'Verify Your Selection' : 'تحقق من اختيارك'}</h2>
+         <p className="text-text-muted font-medium text-lg">{language === 'en' ? 'Confirm your sacred or exploratory journey before details.' : 'أكد رحلتك قبل البدء في تسجيل بيانات المسافرين.'}</p>
+      </div>
       
-      <div className="grid grid-cols-1 gap-4">
-        {tourPackages.slice(0, 3).map((pkg) => (
+      <div className="grid grid-cols-1 gap-6">
+        {tourPackages.slice(0, 4).map((pkg) => (
           <div 
              key={pkg.id}
              onClick={() => setFormData({...formData, packageId: pkg.id})}
              className={cn(
-               "p-6 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between",
-               formData.packageId === pkg.id ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/20"
+               "p-8 rounded-[2.5rem] border-2 transition-all cursor-pointer flex flex-col md:flex-row items-center justify-between gap-6 group",
+               formData.packageId === pkg.id 
+                 ? "border-brand-primary bg-brand-primary/5 shadow-premium" 
+                 : "border-white/5 hover:border-brand-primary/20 bg-white/[0.01]"
              )}
           >
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-xl overflow-hidden relative">
-                <Image src={pkg.images[0]} alt={pkg.name[language]} fill className="object-cover" />
+            <div className="flex items-center gap-6">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden relative shadow-spatial">
+                <Image src={pkg.images[0]} alt={pkg.name[language]} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
               </div>
               <div>
-                <h4 className="font-bold">{pkg.name[language]}</h4>
-                <p className="text-xs text-muted-foreground uppercase">{pkg.type} • {pkg.duration} Days</p>
+                <h4 className="font-display font-bold text-xl">{pkg.name[language]}</h4>
+                <p className="text-[10px] text-brand-primary font-bold uppercase tracking-[0.2em]">{pkg.type} • {pkg.duration} Days</p>
               </div>
             </div>
-            <div className="text-right">
-              <p className="font-bold text-primary">{pkg.price.toLocaleString()} EGP</p>
-              <div className={cn("w-5 h-5 rounded-full border-2 flex items-center justify-center mt-2 mx-auto md:ms-auto", formData.packageId === pkg.id ? "border-primary bg-primary" : "border-border")}>
-                 {formData.packageId === pkg.id && <Check className="h-3 w-3 text-white" />}
+            <div className="flex items-center gap-8">
+              <div className="text-right">
+                <p className="text-2xl font-display font-bold text-white tracking-tighter">{pkg.price.toLocaleString()} EGP</p>
+              </div>
+              <div className={cn(
+                "w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all", 
+                formData.packageId === pkg.id ? "border-brand-primary bg-brand-primary shadow-[0_0_15px_var(--color-brand-primary)]" : "border-white/10"
+              )}>
+                 {formData.packageId === pkg.id && <Check className="h-4 w-4 text-brand-secondary font-bold" />}
               </div>
             </div>
           </div>
@@ -203,20 +253,27 @@ function PackageSelection({ formData, setFormData }: StepProps) {
 }
 
 function TravelerDetails({ formData, setFormData }: StepProps) {
+  const { language } = useLanguage();
   return (
-    <div className="space-y-8">
-      <h2 className="text-3xl font-bold">Traveler Information</h2>
-      <div className="space-y-6">
-        <div className="flex flex-col gap-2">
-          <label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Number of Travelers</label>
-          <div className="flex items-center gap-4">
-            {[1, 2, 3, 4, 5].map(n => (
+    <div className="space-y-12">
+       <div className="space-y-3">
+         <h2 className="text-3xl md:text-4xl font-display font-bold">{language === 'en' ? 'Traveler Logistics' : 'بيانات المسافرين'}</h2>
+         <p className="text-text-muted font-medium text-lg">{language === 'en' ? 'Provide information for all participants of this journey.' : 'يرجى تقديم المعلومات لجميع المشاركين في هذه الرحلة.'}</p>
+      </div>
+
+      <div className="space-y-10">
+        <div className="space-y-6">
+          <label className="text-xs font-bold uppercase tracking-[0.3em] text-brand-primary">{language === 'en' ? 'Group Size' : 'عدد الأفراد'}</label>
+          <div className="flex flex-wrap items-center gap-4">
+            {[1, 2, 3, 4, 5, 8].map(n => (
               <button
                 key={n}
                 onClick={() => setFormData({...formData, travelersCount: n})}
                 className={cn(
-                  "w-12 h-12 rounded-xl border-2 font-bold transition-all",
-                  formData.travelersCount === n ? "border-primary bg-primary text-white" : "border-border hover:border-primary/20"
+                  "w-16 h-16 rounded-[1.25rem] border-2 font-display font-bold text-xl transition-all shadow-spatial",
+                  formData.travelersCount === n 
+                    ? "border-brand-primary bg-brand-primary text-brand-secondary shadow-[0_0_15px_var(--color-brand-primary-shallow)]" 
+                    : "border-white/10 hover:border-brand-primary/30 text-text-muted"
                 )}
               >
                 {n}
@@ -225,16 +282,24 @@ function TravelerDetails({ formData, setFormData }: StepProps) {
           </div>
         </div>
 
-        <div className="space-y-4 pt-4">
-          <h3 className="font-bold">Lead Traveler Details</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Full Name (as in Passport)</label>
-              <input type="text" className="w-full bg-accent/5 border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        <div className="space-y-8 pt-8 border-t border-white/5">
+          <h3 className="font-display font-bold text-2xl tracking-tight">{language === 'en' ? 'Lead Pilgrim / Traveler' : 'المسافر الرئيسي'}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-3">
+              <label className="text-xs font-bold uppercase tracking-widest text-text-muted">{language === 'en' ? 'Full Legal Name' : 'الاسم الكامل'}</label>
+              <input 
+                type="text" 
+                placeholder={language === 'en' ? "As in Passport" : "كما في جواز السفر"}
+                className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all font-sans" 
+              />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Passport Number</label>
-              <input type="text" className="w-full bg-accent/5 border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20" />
+            <div className="space-y-3">
+              <label className="text-xs font-bold uppercase tracking-widest text-text-muted">{language === 'en' ? 'Passport Number' : 'رقم جواز السفر'}</label>
+              <input 
+                type="text" 
+                placeholder="A12345678"
+                className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all font-sans" 
+              />
             </div>
           </div>
         </div>
@@ -244,32 +309,37 @@ function TravelerDetails({ formData, setFormData }: StepProps) {
 }
 
 function PaymentMethod({ formData, setFormData }: StepProps) {
+  const { language } = useLanguage();
   const methods = [
-    { id: "vodafone", name: "Vodafone Cash", icon: "/images/payments/vodafone.png" },
-    { id: "instapay", name: "InstaPay", icon: "/images/payments/instapay.png" },
-    { id: "visa", name: "Credit Card (Visa/Mastercard)", icon: "/images/payments/card.png" },
-    { id: "bank", name: "Bank Transfer", icon: "/images/payments/bank.png" },
+    { id: "vodafone", name: "Vodafone Cash" },
+    { id: "instapay", name: "InstaPay" },
+    { id: "visa", name: "Supreme Card (Visa/MC)" },
+    { id: "bank", name: "National Bank Transfer" },
   ];
 
   return (
-    <div className="space-y-8">
-      <h2 className="text-3xl font-bold">Secure Payment</h2>
-      <p className="text-muted-foreground">Choose your preferred payment method available in Egypt.</p>
+    <div className="space-y-12">
+      <div className="space-y-3">
+         <h2 className="text-3xl md:text-4xl font-display font-bold">{language === 'en' ? 'Secure Settlement' : 'تسوية الدفع'}</h2>
+         <p className="text-text-muted font-medium text-lg">{language === 'en' ? 'Select your preferred majestic payment channel.' : 'اختر قناة الدفع المفضلة لديك.'}</p>
+      </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {methods.map((m) => (
           <div 
             key={m.id}
             onClick={() => setFormData({...formData, paymentMethod: m.id})}
             className={cn(
-              "p-6 rounded-2xl border-2 transition-all cursor-pointer flex items-center gap-4",
-              formData.paymentMethod === m.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/20"
+              "p-8 rounded-[2.5rem] border-2 transition-all cursor-pointer flex items-center gap-6 group shadow-spatial",
+              formData.paymentMethod === m.id 
+                ? "border-brand-primary bg-brand-primary/5" 
+                : "border-white/5 hover:border-brand-primary/20 bg-white/[0.01]"
             )}
           >
-            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center p-2 shadow-sm">
-               <div className="bg-muted w-full h-full rounded" /> {/* Placeholder for icons */}
+            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center p-3 shadow-inner border border-white/5 group-hover:scale-110 transition-transform">
+               <div className="bg-brand-primary/20 w-full h-full rounded-xl" />
             </div>
-            <span className="font-bold">{m.name}</span>
+            <span className="font-display font-bold text-lg">{m.name}</span>
           </div>
         ))}
       </div>
@@ -282,23 +352,43 @@ function BookingConfirmation({ selectedPackage }: { selectedPackage: TourPackage
   const [bookingId] = useState(() => `EGT-${Math.floor(Math.random() * 90000) + 10000}`);
   
   return (
-    <div className="text-center space-y-6 flex flex-col items-center justify-center h-full">
-      <div className="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
-        <CheckCircle2 className="h-12 w-12 text-green-500" />
+    <div className="text-center space-y-10 flex flex-col items-center justify-center min-h-[400px]">
+      <div className="relative">
+         <motion.div 
+           initial={{ scale: 0 }}
+           animate={{ scale: 1 }}
+           transition={{ type: "spring", damping: 10 }}
+           className="w-32 h-32 rounded-full bg-brand-primary/20 flex items-center justify-center relative z-10"
+         >
+           <CheckCircle2 className="h-16 w-16 text-brand-primary" />
+         </motion.div>
+         <div className="absolute inset-0 bg-brand-primary blur-3xl opacity-20 animate-pulse" />
       </div>
-      <h2 className="text-4xl font-bold">Booking Confirmed!</h2>
-      <p className="text-muted-foreground text-lg max-w-md mx-auto">
-        Your booking for <span className="text-primary font-bold">{selectedPackage.name[language]}</span> has been successfully placed.
-      </p>
-      <div className="bg-accent/10 p-4 rounded-2xl inline-block">
-        <span className="text-sm font-medium text-muted-foreground">Reference ID:</span>
-        <span className="ms-2 font-bold tracking-widest uppercase">{bookingId}</span>
+
+      <div className="space-y-4">
+        <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight">{language === 'en' ? 'Majestic Journey Confirmed' : 'تم تأكيد الرحلة الرائعة'}</h2>
+        <p className="text-text-muted text-xl max-w-xl mx-auto font-medium">
+          {language === 'en' ? 'Your reservation for' : 'حجزك لرحلة'} <span className="text-brand-primary font-bold">{selectedPackage.name[language]}</span> {language === 'en' ? 'is securely placed.' : 'تم بنجاح.'}
+        </p>
       </div>
-      <p className="text-sm text-muted-foreground">
-        An invoice and confirmation email have been sent to your registered email address.
+
+      <div className="glass-card p-6 px-10 rounded-[2rem] border-brand-primary/20 shadow-premium inline-flex items-center gap-6 bg-brand-primary/5">
+        <div className="text-left">
+           <span className="text-[10px] font-bold text-brand-primary uppercase tracking-[0.3em] block mb-1">{language === 'en' ? 'Reference ID' : 'رقم الحجز'}</span>
+           <span className="font-display font-bold text-2xl tracking-widest text-white">{bookingId}</span>
+        </div>
+        <div className="h-10 w-px bg-white/10" />
+        <Button variant="ghost" className="rounded-xl h-12 px-6 font-bold hover:bg-white/5 gap-2">
+           <Download className="h-4 w-4 text-brand-primary" />
+           {language === 'en' ? 'Invoice' : 'الفاتورة'}
+        </Button>
+      </div>
+      
+      <p className="text-sm text-text-muted font-medium max-w-md italic">
+        {language === 'en' 
+          ? "A detailed itinerary and official documentation will arrive via email shortly." 
+          : "سيتم إرسال خطة الرحلة والوثائق الرسمية عبر البريد الإلكتروني قريباً."}
       </p>
     </div>
   );
 }
-
-// end of file

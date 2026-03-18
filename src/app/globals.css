@@ -1,94 +1,104 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cairo", sans-serif;
   
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
   
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  
+  --radius-2xl: 2.5rem;
+  --radius-xl: 1.5rem;
+  --radius-lg: 1rem;
 }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 43 54% 54%; /* Premium Gold: #C8A84E */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 43 54% 54%;
-    --radius: 0.75rem;
+    /* PREMIUM LIGHT: Warm Ivory & Gold */
+    --brand-primary:   43 54% 54%;   /* #C8A84E */
+    --brand-secondary: 217 33% 10%;  /* #0A1628 - Deep Nile */
+    --brand-accent:    32 80% 50%;   /* Desert Amber */
+
+    --surface-base:    40 20% 98%;   /* Warm Off-white */
+    --surface-raised:  40 20% 95%;
+    --surface-overlay: 40 20% 92%;
+
+    --text-primary:    217 33% 10%;
+    --text-secondary:  217 20% 30%;
+    --text-muted:      217 10% 50%;
+    
+    --border:          217 20% 90%;
+    --ring:            43 54% 54%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 43 54% 54%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 212.7 26.8% 13.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 43 54% 54%;
+    /* LUXURY DARK: Deep Midnight & Gold */
+    --surface-base:    217 33% 5%;
+    --surface-raised:  217 30% 8%;
+    --surface-overlay: 217 28% 12%;
+
+    --text-primary:    40 20% 98%;
+    --text-secondary:  40 10% 75%;
+    --text-muted:      40 8%  45%;
+
+    --border:          217 30% 15%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-[hsl(var(--border))];
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--surface-base));
+    color: hsl(var(--text-primary));
     font-feature-settings: "rlig" 1, "calt" 1;
+    @apply antialiased;
   }
 }
 
+/* --- Premium Layout Utilities --- */
+
 .glass-card {
-  @apply bg-background/60 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl;
+  @apply bg-surface-base/60 backdrop-blur-xl border border-white/20 dark:border-white/5;
+  box-shadow: 
+    0 4px 6px -1px rgb(0 0 0 / 0.1), 
+    0 2px 4px -2px rgb(0 0 0 / 0.1),
+    inset 0 0 20px 0 rgb(255 255 255 / 0.05);
 }
 
-.premium-gradient {
-  background: linear-gradient(135deg, #0A1628 0%, #1E293B 100%);
+.spatial-shadow {
+  box-shadow:
+    0 1px 2px hsl(0 0% 0% / 0.04),
+    0 4px 8px hsl(0 0% 0% / 0.06),
+    0 16px 32px hsl(0 0% 0% / 0.08),
+    0 0 0 1px hsl(var(--border) / 0.5);
 }
 
 .gold-gradient {
   background: linear-gradient(135deg, #C8A84E 0%, #A68A3D 100%);
+}
+
+.nile-gradient {
+  background: linear-gradient(135deg, #0A1628 0%, #152B4B 100%);
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 50;
 }

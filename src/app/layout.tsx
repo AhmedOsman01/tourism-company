@@ -3,6 +3,8 @@ import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { PageTransition } from "@/components/motion/MotionLibrary";
+import { AmbientBackground } from "@/components/motion/AmbientBackground";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cairo = Cairo({ subsets: ["arabic"], variable: "--font-cairo" });
@@ -12,6 +14,9 @@ export const metadata: Metadata = {
   description: "Experience the best of Egypt. Book Hajj, Umrah, and domestic tours with top-tier service.",
 };
 
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -19,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${cairo.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${inter.variable} ${cairo.variable} antialiased min-h-screen flex flex-col noise-overlay relative`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -27,7 +32,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LanguageProvider>
-            {children}
+            <AmbientBackground />
+            <Header />
+            <PageTransition>
+              {children}
+            </PageTransition>
+            <Footer />
           </LanguageProvider>
         </ThemeProvider>
       </body>
