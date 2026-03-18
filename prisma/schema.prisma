@@ -1,0 +1,93 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  email         String    @unique
+  name          String?
+  password      String
+  role          Role      @default(USER)
+  bookings      Booking[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Destination {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  name        Json     // { en: string, ar: string }
+  description Json     // { en: string, ar: string }
+  image       String
+  featured    Boolean  @default(false)
+  packages    Package[]
+}
+
+model Package {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  type        String   // hajj, umrah, domestic
+  name        Json     // { en: string, ar: string }
+  description Json     // { en: string, ar: string }
+  price       Float
+  duration    Int
+  images      String[]
+  hotelName   Json     // { en: string, ar: string }
+  rating      Float    @default(5.0)
+  featured    Boolean  @default(false)
+  destination Destination @relation(fields: [destinationId], references: [id])
+  destinationId String @db.ObjectId
+  bookings    Booking[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Booking {
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
+  user           User          @relation(fields: [userId], references: [id])
+  userId         String        @db.ObjectId
+  package        Package       @relation(fields: [packageId], references: [id])
+  packageId      String        @db.ObjectId
+  travelersCount Int
+  travelerDetails Json         // List of { name, passport }
+  status         BookingStatus @default(PENDING)
+  totalAmount    Float
+  payment        Payment?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Payment {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+  bookingId     String        @unique @db.ObjectId
+  method        String        // vodafone, instapay, visa, bank
+  amount        Float
+  status        PaymentStatus @default(PENDING)
+  transactionId String?       @unique
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
